@@ -1,0 +1,25 @@
+{
+  "name": "maryachi",
+  "version": "1.0.0",
+  "description": "Controlador dependencias para proyecto del mariachi",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omarfarfandev/maryachi.git"
+  },
+  "keywords": [
+    "mariachi",
+    "musica",
+    "mary",
+    "Lina"
+  ],
+  "author": "Omar Farfán",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/omarfarfandev/maryachi/issues"
+  },
+  "homepage": "https://github.com/omarfarfandev/maryachi#readme"
+}
