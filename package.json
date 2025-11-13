@@ -3,12 +3,15 @@
   "version": "1.0.0",
   "description": "Controlador dependencias para proyecto del mariachi",
   "main": "index.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "js": "gulp js",
+    "sass": "gulp css",
+    "dev": "gulp dev"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/omarfarfandev/maryachi.git"
+    "url": "git+https://github.com/omarfarfandev/maryachi-guadalupano.git"
   },
   "keywords": [
     "mariachi",
@@ -21,5 +24,13 @@
   "bugs": {
     "url": "https://github.com/omarfarfandev/maryachi/issues"
   },
-  "homepage": "https://github.com/omarfarfandev/maryachi#readme"
+  "homepage": "https://github.com/omarfarfandev/maryachi#readme",
+  "devDependencies": {
+    "gulp": "^5.0.1",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-rename": "^2.1.0",
+    "gulp-sass": "^6.0.1",
+    "gulp-terser": "^2.1.0",
+    "sass": "^1.94.0"
+  }
 }

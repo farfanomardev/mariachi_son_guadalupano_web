@@ -1,0 +1,7 @@
+@use 'variables' as v;
+
+.prueba{
+    background-color: v.$azul-claro;
+    width: 10rem;
+    height: 20rem;
+}

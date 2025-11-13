@@ -1,0 +1,1 @@
+const palabras=["prueba","de","funcionamiento"],frase=palabras.join(" ");alert(frase);
