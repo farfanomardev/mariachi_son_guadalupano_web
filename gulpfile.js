@@ -1,45 +1,89 @@
-//------Importación de módulos----
-import gulp from 'gulp'; //Gulp para...
-import * as dartSass from 'sass'; //DartSas para
-import gulpSass from 'gulp-sass';
-import cleanCSS from 'gulp-clean-css'
-import rename from 'gulp-rename';
-import teser from 'gulp-terser';
+//---------------------- IMPORTACIÓN DE MÓDULOS ----------------------//
+const { src, dest, watch, parallel, series } = require('gulp');
+const sass = require('gulp-sass')(require('sass'));
+const cleanCSS = require('gulp-clean-css');
+const rename = require('gulp-rename');
+const terser = require('gulp-terser');
 
-//Inicialización de gulp-sass con Dart Sass
-const sass = gulpSass(dartSass);
+// Manejo de archivos
+const path = require('path');
+const fs = require('fs');
+const sharp = require('sharp');
+const glob = require('glob');
 
-//Definimos las rutas
+//---------------------- RUTAS ----------------------//
 const rutas = {
-    scssOrigin : 'src/scss/**/*.scss',
-    cssDest: 'public/styles',
-    jsOrigin: 'src/js/**/*.js',
-    jsDest: 'public/js'
+    origen: {
+        scss: 'src/scss/**/*.scss',
+        js:   'src/js/**/*.js',
+        img:  'src/img/**/*.{jpg,jpeg,png}'
+    },
+    destino: {
+        scss: 'dist/styles',
+        js:   'dist/js',
+        img:  'dist/img'
+    }
 };
 
-//Tarea para compilar y minimizar scss
-
-export function css(){
-    return gulp
-    .src(rutas.scssOrigin) //Definimos la ruta donde se encuentra el scss
-    .pipe(sass().on('error', sass.logError)) //Compilamos el sass y definimos que si ocurre un error lo muestre en consola
-    .pipe(cleanCSS()) //Reducimos el tamaño del css
-    .pipe(rename({suffix: '.min'})) //renombra con min
-    .pipe(gulp.dest(rutas.cssDest));
+//---------------------- CSS ----------------------//
+function css() {
+    return src(rutas.origen.scss)
+        .pipe(sass().on('error', sass.logError))
+        .pipe(cleanCSS())
+        .pipe(rename({ suffix: '.min' }))
+        .pipe(dest(rutas.destino.scss));
 }
 
-
-//Tarea para compilar y minimizar 
-export function js(){
-    return gulp.src(rutas.jsOrigin)
-    .pipe(teser())
-    .pipe(gulp.dest(rutas.jsDest));
+//---------------------- JS ----------------------//
+function js() {
+    return src(rutas.origen.js)
+        .pipe(terser())
+        .pipe(dest(rutas.destino.js));
 }
 
+//---------------------- PROCESAR IMÁGENES (JPG → JPG, WEBP, AVIF) ----------------------//
+async function imagenes() {
+    const archivos = glob.sync(rutas.origen.img);
 
-//Tarea para observar cambios y ejecutar compilador automaticamente
+    for (const file of archivos) {
+        const relativo = path.relative('src/img', path.dirname(file));
+        const carpetaDestino = path.join(rutas.destino.img, relativo);
 
-export function dev(){
-    gulp.watch(rutas.scssOrigin, css);
-    gulp.watch(rutas.jsOrigin, js);
+        if (!fs.existsSync(carpetaDestino)) {
+            fs.mkdirSync(carpetaDestino, { recursive: true });
+        }
+
+        const nombre = path.basename(file, path.extname(file));
+
+        const salidaJpg  = path.join(carpetaDestino, `${nombre}.jpg`);
+        const salidaWebp = path.join(carpetaDestino, `${nombre}.webp`);
+        const salidaAvif = path.join(carpetaDestino, `${nombre}.avif`);
+
+        await Promise.all([
+            sharp(file).jpeg({ quality: 80 }).toFile(salidaJpg),
+            sharp(file).webp({ quality: 80 }).toFile(salidaWebp),
+            sharp(file).avif({ quality: 60 }).toFile(salidaAvif)
+        ]);
+
+        console.log(`📸 Procesado: ${nombre}`);
+    }
+
+    console.log("✅ Conversión terminada.");
 }
+
+//---------------------- WATCHERS ----------------------//
+function dev() {
+    watch(rutas.origen.scss, css);
+    watch(rutas.origen.js, js);
+    // No procesamos imágenes aquí (es pesado y causa errores)
+}
+
+//---------------------- EXPORTACIONES ----------------------//
+exports.css = css;
+exports.js = js;
+exports.imagenes = imagenes;
+exports.dev = parallel(css, js, dev);
+
+// Para ejecutar manualmente el procesamiento de imágenes:
+// npm run img → gulp imagenes
+exports.img = imagenes;
