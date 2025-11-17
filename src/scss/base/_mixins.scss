@@ -1,0 +1,5 @@
+@use 'variables' as v;
+
+@mixin texto-fluido($min, $max){
+    font-size: clamp($min, -.8rem + 10vw, $max);
+}

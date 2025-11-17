@@ -1,0 +1,33 @@
+@use 'base/variables'  as v;
+@use 'base/mixins' as m;
+
+.descripcion-escuchanos-contenedor{
+    background-image: url(../img/Villapinzon-Principal.jpg);
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    margin-top: -3rem;
+    padding: 3rem 0;
+    position: relative;
+    z-index: -10;
+}
+
+.descripcion{
+    margin-top: -3rem;
+    background-image: linear-gradient(to bottom, rgba(v.$negro, .7), rgba(v.$negro, .1));
+    padding: 4rem 1rem 2rem 1rem ;
+    &__titulo{
+        @include m.texto-fluido(4rem, 5rem);
+        //text-transform: uppercase;
+        font-family: v.$fuente-titulos;
+        letter-spacing: .5rem;
+        color: v.$blanco;
+        border-bottom: 2px solid v.$blanco;
+        padding: 0 1rem .5rem 1rem;
+    }
+    &__texto{
+        font-family: v.$fuente-texto;
+        color: v.$blanco;
+        font-size: 2.5rem;
+    }
+}

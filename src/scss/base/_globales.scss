@@ -1,7 +1,19 @@
 @use 'variables' as v;
+@use 'mixins' as m;
 
-.prueba{
-    background-color: v.$azul-claro;
-    width: 10rem;
-    height: 20rem;
+html {
+    font-size: 62.5%;
+    box-sizing: border-box;
+    height: 100%;
+}
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body{
+    margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
 }
