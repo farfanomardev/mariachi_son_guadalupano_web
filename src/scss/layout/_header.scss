@@ -5,13 +5,13 @@
     background-image: 
         linear-gradient(
             to top, 
-            rgba(v.$verde-claro, .6) 0%,
+            rgba(v.$verde-oscuro, .6) 0%,
             rgba( v.$verde-claro, .3) 20%,
-            rgba( v.$verde-claro, .05) 35%,
-            rgba( v.$verde-claro, 0) 50%,
-            rgba( v.$verde-claro, .05) 70%,
+            rgba( v.$blanco, .05) 35%,
+            rgba( v.$blanco, 0) 50%,
+            rgba( v.$blanco, .05) 70%,
             rgba( v.$verde-claro, .2) 85%,
-            rgba( v.$verde-claro, .4) 100%
+            rgba( v.$verde-oscuro, .4) 100%
         ), 
         image-set( 
             url(../img/Mariachi_Portada.avif) 1x, 
@@ -23,9 +23,16 @@
     background-size: cover;
     background-repeat: no-repeat;
     margin: 0;
-    border-radius: 0 0 2rem 2rem;
+    border-radius: 0 0 2.5rem 2.5rem;
     position: relative;
     z-index: 10;
+
+    @include m.media-tablet{
+        background-size: 110%;
+        background-position: center top 55%;
+        height: 25rem;
+    }
+
     &__titulo{
         font-family: v.$fuente-titulos;
         text-transform: uppercase;
@@ -36,9 +43,11 @@
         justify-content: space-between;
         //text-shadow: 2.5px 2.5px 0 v.$blanco;
         margin: 0;
+        
+
     }
     &__mariachi{
-        margin-top: 5rem;
+        margin-top: 7rem;
         background-color:hsla(0,53%,31%,1);
         background-image:
         radial-gradient(at 63% 36%, hsla(1,53%,31%,1) 0px, transparent 50%),
@@ -50,7 +59,18 @@
 
         color: transparent;
         @include m.texto-fluido(4rem, 8rem);
-
+        @include m.media-tablet{
+            margin: 0;
+            background-color:hsla(42,58%,53%,1);
+            background-image:
+            radial-gradient(at 18% 16%, hsla(1,53%,31%,1) 0px, transparent 50%),
+            radial-gradient(at 33% 85%, hsla(50,76%,56%,1) 0px, transparent 50%),
+            radial-gradient(at 17% 82%, hsla(42,58%,53%,1) 0px, transparent 50%),
+            radial-gradient(at 46% 99%, hsla(1,53%,31%,1) 0px, transparent 50%),
+            radial-gradient(at 13% 26%, hsla(50,76%,56%,1) 0px, transparent 50%),
+            radial-gradient(at 72% 26%, hsla(42,58%,53%,1) 0px, transparent 50%);
+            filter: saturate(1.6);
+        }
     }
     &__guadalupano{
         background-color:hsla(42,58%,53%,1);
@@ -65,6 +85,11 @@
         margin-bottom: 5rem;
         color: transparent;
         @include m.texto-fluido(6rem, 10rem);
+        filter: saturate(2.2);
+
+        @include m.media-tablet{
+            margin: 0;
+        }
     }
 
 }

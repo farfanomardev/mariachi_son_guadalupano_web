@@ -1,0 +1,49 @@
+@use 'base/mixins' as m;
+@use 'base/variables' as v;
+
+.repertorio{
+    background-image: url(../img/Mariachi_campo.jpg);
+    background-size: cover;
+    background-position: center center;
+    padding: 2rem 0;
+    &__contenido{
+        width: 90%;
+        margin: 0 auto;
+        padding: 0 2rem;
+        @include m.lamina-transparente(v.$blanco);
+    }
+    &__titulo{
+        @include m.titulo-seccion(v.$negro);
+    }
+    &__listado{
+        margin-top: 3rem;
+        font-size: 2rem;
+        overflow-x: scroll;
+        scrollbar-width: none;
+        
+    }
+    &__contenedor-temas{
+        display: flex;
+        gap: 2rem;
+        flex-wrap: nowrap;
+        width: max-content;
+    }
+}
+
+.tema{
+    border: 2px solid v.$negro;
+    padding: 1rem;
+    border-radius: 1.5rem;
+    width: clamp(20rem , 80% , 50rem);
+    max-height: 50rem;
+    &__titulo{
+        border-bottom: 2px solid v.$negro;
+        padding-bottom: .5rem;
+    }
+    &__lista{
+        padding: 0 2rem;
+        max-height: 90%;
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+}
