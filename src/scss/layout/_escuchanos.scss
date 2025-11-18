@@ -14,11 +14,11 @@
         padding: 6rem 2rem 2rem 2rem;
     }
     &__contenido{
-        @include m.lamina-transparente(v.$verde-oscuro);
+        @include m.lamina-transparente(v.$blanco);
         padding: 1rem;
     }
     &__titulo{
-        @include m.titulo-seccion(v.$blanco);
+        @include m.titulo-seccion(v.$negro);
     }
 } 
 

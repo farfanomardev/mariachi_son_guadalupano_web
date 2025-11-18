@@ -10,6 +10,7 @@
         padding: 3rem 0 0 0;
         display: flex;
         justify-content: space-between;
+        gap: 1rem;
     }
 }
 
@@ -24,15 +25,15 @@
         width: 50%;
     }
     &__contenido{
-        @include m.lamina-transparente(v.$negro);
+        @include m.lamina-transparente(v.$blanco);
         padding: 1rem
     }
     &__titulo{
-        @include m.titulo-seccion(v.$blanco);
+        @include m.titulo-seccion(v.$negro);
     }
     &__texto{
         font-family: v.$fuente-texto;
-        color: v.$blanco;
+        color: v.$negro;
         font-size: 2.5rem;
     }
 }

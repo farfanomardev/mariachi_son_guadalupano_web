@@ -1,0 +1,47 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.contacto{
+    padding-top: 3rem;
+    &__contenido{
+        width: 90%;
+        margin: 0 auto;
+    }
+    &__titulo{
+        @include m.titulo-seccion(v.$blanco);
+    }
+    &__wraper{
+        display: flex;
+        flex-direction: column;
+        color: v.$blanco;
+        margin-top: 3rem;
+        @include m.media-tablet{
+            flex-direction: row;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+    }
+}
+
+.redes{
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    width: 45%;
+    font-size: 3rem;
+    &__red{
+        display: flex;
+        text-decoration: none;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        text-align: center;
+        color: v.$blanco;
+    }
+}
+
+.numeros{
+    font-size: 3rem;
+    width: 45%;
+    text-align: center;
+}
