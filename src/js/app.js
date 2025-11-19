@@ -2,17 +2,23 @@
     document.addEventListener('DOMContentLoaded', e => {
         const botonNext = document.querySelector('#boton-next');
         const botonPrev = document.querySelector('#boton-prev');
+        const botonPlay = document.querySelector('#boton-play');
         const videos = document.querySelectorAll('.slider__video');
-        
+        let contador = null;
 
         videos.forEach(video => {
             video.addEventListener('click', e=>{
                 if(!isRunning(video)){
                     video.play();
+                    ocultarControles();
                 }else{
                     video.pause();
+                    mostrarControles();
                 }
-            })
+            });
+            video.addEventListener('mousemove', e=>{
+                mostrarControles();
+            });
         });
 
         botonNext.addEventListener('click', e => {
@@ -26,7 +32,17 @@
             const videoNuevo = anteriorVideo();
 
             cambiarVideo(videoActual, videoNuevo);
-        })
+        });
+
+        botonPlay.addEventListener('click', e =>{
+            const videoActual = actualVideo();
+            if(isRunning(videoActual)){
+                videoActual.pause();
+            }else{
+                videoActual.play();
+                ocultarControles();
+            }
+        });
 
         function actualVideo(){
             let  videoActual = null;
@@ -87,9 +103,37 @@
                         actual = true;
                     }
                 }
-                
             })
             return siguienteVideo;
+        }
+
+        function mostrarControles(){
+            if(contador){
+                clearTimeout(contador);
+            }
+            botonNext.classList.remove('quitar');
+            botonPlay.classList.remove('quitar');
+            botonPrev.classList.remove('quitar');
+            botonNext.classList.remove('ocultar');
+            botonPlay.classList.remove('ocultar');
+            botonPrev.classList.remove('ocultar');
+            if(isRunning(actualVideo())){
+                contador = setTimeout(() => {
+                    ocultarControles();
+                }, 3000);
+            }
+            
+        }
+
+        function ocultarControles(){
+            botonNext.classList.add('ocultar');
+            botonPlay.classList.add('ocultar');
+            botonPrev.classList.add('ocultar');
+            setTimeout(() => {
+                botonNext.classList.add('quitar');
+                botonPlay.classList.add('quitar');
+                botonPrev.classList.add('quitar');
+            }, 600);
         }
     })
 
