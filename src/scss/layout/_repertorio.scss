@@ -6,15 +6,23 @@
     background-size: cover;
     background-position: center center;
     padding: 2rem 0;
-    margin-top: 1rem;
+    margin-top: 2px;
+    @include m.media-tablet{
+
+    }
+
     &__contenido{
         width: 90%;
         margin: 0 auto;
-        padding: 0 2rem;
+        padding: 2rem;
         @include m.lamina-transparente(v.$blanco);
     }
     &__titulo{
         @include m.titulo-seccion(v.$negro);
+    }
+    &__texto{
+        font-size: 2rem;
+        font-family: v.$fuente-texto;
     }
     &__listado{
         margin-top: 3rem;

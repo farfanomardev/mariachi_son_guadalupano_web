@@ -3,14 +3,16 @@
 
 .descripcion-escuchanos-contenedor{
     margin-top: -3rem;
-    padding: 3rem 0;
+    padding: 3rem 0 0 0;
     position: relative;
     z-index: -1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     @include m.media-tablet{
+        flex-direction: row;
         padding: 3rem 0 0 0;
-        display: flex;
         justify-content: space-between;
-        gap: 1rem;
     }
 }
 
@@ -26,6 +28,7 @@
     }
     &__contenido{
         @include m.lamina-transparente(v.$blanco);
+        height: 100%;
         padding: 1rem
     }
     &__titulo{
@@ -35,5 +38,6 @@
         font-family: v.$fuente-texto;
         color: v.$negro;
         font-size: 2.5rem;
+        font-weight: 300;
     }
 }
