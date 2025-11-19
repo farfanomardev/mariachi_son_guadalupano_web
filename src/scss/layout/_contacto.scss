@@ -2,7 +2,7 @@
 @use 'base/mixins' as m;
 
 .contacto{
-    padding-top: 3rem;
+    padding: 3rem 0;
     &__contenido{
         width: 90%;
         margin: 0 auto;
@@ -13,6 +13,7 @@
     &__wraper{
         display: flex;
         flex-direction: column;
+        gap: 2rem;
         color: v.$blanco;
         margin-top: 3rem;
         @include m.media-tablet{
@@ -21,27 +22,46 @@
             gap: 2rem;
         }
     }
+   
 }
 
 .redes{
     display: flex; 
     flex-direction: column;
     align-items: center;
-    width: 45%;
-    font-size: 3rem;
+    font-size: 4rem;
+    gap: 2rem;
+    @include m.media-tablet{
+        width: 45%;
+    }
     &__red{
-        display: flex;
         text-decoration: none;
+        color: v.$blanco;
+        text-align: center;
+        font-family: v.$fuente-texto;
+        font-weight: 900;
+        //padding: 1rem 0;
+        display: flex;
         flex-direction: row;
         align-items: center;
-        gap: 1rem;
-        text-align: center;
-        color: v.$blanco;
+        p{
+            margin: 0;
+        }
     }
 }
 
 .numeros{
-    font-size: 3rem;
-    width: 45%;
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    @include m.media-tablet{
+        width: 45%;
+    }
+    &__numero{
+        font-size: 4rem;
+        text-align: center;
+        font-family: v.$fuente-texto;
+        font-weight: 900;
+        margin: 0;
+    }
 }
