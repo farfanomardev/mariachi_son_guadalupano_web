@@ -1,145 +1,82 @@
-(function(){
-    document.addEventListener('DOMContentLoaded', e => {
-        const botonNext = document.querySelector('#boton-next');
-        const botonPrev = document.querySelector('#boton-prev');
-        const botonPlay = document.querySelector('#boton-play');
-        const videos = document.querySelectorAll('.slider__video');
-        let contador = null;
+(function (){
+        const listadoVideos = [
+            "cJNPhdcbBv4", 
+            "4bWuD8-cuvk", 
+            "Kh2Vlkre3cc" , 
+            "9c7rLAZunWU", 
+            "2y4Q0pXhPZE",
+            "sPVUE62GsR8", 
+            "gCGfpddlRDE"
+        ]
+        let reproductor;
+        let IndiceVideoActual = 0;
+        let actualVideoCorriendo = false;
 
-        videos.forEach(video => {
-            video.addEventListener('click', e=>{
-                if(!isRunning(video)){
-                    video.play();
-                    ocultarControles();
-                }else{
-                    video.pause();
-                    mostrarControles();
-                }
-            });
-            video.addEventListener('mousemove', e=>{
-                mostrarControles();
-            });
-        });
 
-        botonNext.addEventListener('click', e => {
-            const videoActual = actualVideo();
-            const videoNuevo = siguienteVideo();
-            cambiarVideo(videoActual, videoNuevo);
-        });
-        
-        botonPrev.addEventListener('click', e => {
-            const videoActual = actualVideo();
-            const videoNuevo = anteriorVideo();
+        window.onPlayerStateChange = function(event) {
+            const btnPrev = document.querySelector('#boton-prev');
+            const btnNext = document.querySelector('#boton-next');
 
-            cambiarVideo(videoActual, videoNuevo);
-        });
+            if ( !btnNext || !btnPrev) return;
 
-        botonPlay.addEventListener('click', e =>{
-            const videoActual = actualVideo();
-            if(isRunning(videoActual)){
-                videoActual.pause();
-            }else{
-                videoActual.play();
-                ocultarControles();
-            }
-        });
+            switch (event.data) {
+                case YT.PlayerState.PLAYING:
+                    btnNext.classList.add('opacar');
+                    btnPrev.classList.add('opacar');
+                    break;
 
-        function actualVideo(){
-            let  videoActual = null;
-            videos.forEach(video => {
-                if(!video.classList.contains('slider__video--invisible')){
-                    videoActual = video;
-                }
-            });
-            return videoActual;
-        }
-
-        function cambiarVideo(videoActual, videoNuevo){
-            if(videoNuevo){
-                if(isRunning(videoActual)){
-                    videoActual.pause();
-                    videoActual.classList.add('slider__video--invisible');
-                    videoNuevo.classList.remove('slider__video--invisible');
-                    videoNuevo.load();
-                    videoNuevo.play();
-                }else{
-                    videoActual.pause();
-                    videoActual.classList.add('slider__video--invisible');
-                    videoNuevo.load();
-                    videoNuevo.classList.remove('slider__video--invisible');
-                }
+                case YT.PlayerState.PAUSED:
+                case YT.PlayerState.ENDED:
+                    btnNext.classList.remove('opacar');
+                    btnPrev.classList.remove('opacar');
+                    break;
             }
         }
 
-        function anteriorVideo(){
-            let anteriorVideo = null;
-            let retorno = null;
-            let encontrado = false;
-
-            videos.forEach(video => {
-                if(!encontrado){
-                    if(!video.classList.contains('slider__video--invisible')){
-                        retorno = anteriorVideo;
-                        encontrado = true;
-                    }else{
-                        anteriorVideo = video;
-                    }
+        // YouTube API cargada → crear player
+        window.onYouTubeIframeAPIReady = function() {
+            reproductor = new YT.Player('reproductor', {
+                height: '100%',
+                width: '100%',
+                videoId: listadoVideos[IndiceVideoActual],
+                playerVars: {
+                    modestbranding: 1, 
+                    rel: 0,
+                    controls: 0,
+                    fs: 0,
+                    iv_load_policy: 3
+                },
+                events: {
+                    'onStateChange': window.onPlayerStateChange
                 }
             });
-            return retorno;
         }
 
-        function siguienteVideo(){
-            let actual = false;
-            let encontrado = false;
-            let siguienteVideo = null;
-            
-            videos.forEach(video => {
-                if(!encontrado){
-                    if(actual){
-                        siguienteVideo = video;
-                        encontrado = true;
-                    }else if(!video.classList.contains('slider__video--invisible')){
-                        actual = true;
-                    }
-                }
-            })
-            return siguienteVideo;
-        }
 
-        function mostrarControles(){
-            if(contador){
-                clearTimeout(contador);
+        function loadVideo(indice) {
+            if (!reproductor) return;
+
+            // Reiniciar el video cargado
+            reproductor.loadVideoById(listadoVideos[indice]);
+
+            if (actualVideoCorriendo) {
+                reproductor.playVideo();
+            } else {
+                reproductor.pauseVideo();
             }
-            botonNext.classList.remove('quitar');
-            botonPlay.classList.remove('quitar');
-            botonPrev.classList.remove('quitar');
-            botonNext.classList.remove('ocultar');
-            botonPlay.classList.remove('ocultar');
-            botonPrev.classList.remove('ocultar');
-            if(isRunning(actualVideo())){
-                contador = setTimeout(() => {
-                    ocultarControles();
-                }, 3000);
-            }
-            
         }
 
-        function ocultarControles(){
-            botonNext.classList.add('ocultar');
-            botonPlay.classList.add('ocultar');
-            botonPrev.classList.add('ocultar');
-            setTimeout(() => {
-                botonNext.classList.add('quitar');
-                botonPlay.classList.add('quitar');
-                botonPrev.classList.add('quitar');
-            }, 600);
-        }
-    })
+        document.getElementById("boton-next").addEventListener("click", () => {
+            const state = reproductor.getPlayerState();
+            actualVideoCorriendo = (state === YT.PlayerState.PLAYING);
+            IndiceVideoActual = (IndiceVideoActual + 1) % listadoVideos.length;
+            loadVideo(IndiceVideoActual);
+        });
 
-    
-
-    function isRunning(video){
-        return (!video.paused && !video.ended && video.readyState >= 2);
-    }
+        document.getElementById("boton-prev").addEventListener("click", () => {
+            const state = reproductor.getPlayerState();
+            actualVideoCorriendo = (state === YT.PlayerState.PLAYING);
+            IndiceVideoActual = (IndiceVideoActual - 1 + listadoVideos.length) % listadoVideos.length;
+            loadVideo(IndiceVideoActual);
+        });
 })();

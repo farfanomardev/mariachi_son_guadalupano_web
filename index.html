@@ -26,16 +26,18 @@
             <div class="escuchanos__contenido">
                 <h2 class="escuchanos__titulo">Escúchanos</h2>
                 <div class="slider">
-                    <div class="slider__video-contenedor">
-                        <video class="slider__video" src="dist/media/Home.mp4"></video>
-                        <video class="slider__video slider__video--invisible" src="dist/media/Anuque no fuera mayo.mp4"></video>
-                        <video class="slider__video slider__video--invisible" src="dist/media/Estas Borracheras.mp4"></video>
-                        <video class="slider__video slider__video--invisible" src="dist/media/Gaviota Traidora.mp4"></video>
-                        <video class="slider__video slider__video--invisible" src="dist/media/La delgadita.mp4"></video>
-                        <video class="slider__video slider__video--invisible" src="dist/media/Me gustas Mucho.mp4"></video>
-                        <video class="slider__video slider__video--invisible" src="dist/media/Mátalas.mp4"></video>
+                    <div id="reproductor" class="slider__video-contenedor">
+                        <iframe 
+                            class="slider__video" 
+                            width="560" height="315" 
+                            src="https://www.youtube.com/embed/cJNPhdcbBv4?si=LMVt1LFzc0WHvRXu" 
+                            title="YouTube video player" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            referrerpolicy="strict-origin-when-cross-origin" 
+                            allowfullscreen
+                        ></iframe>
                     </div>
-                    <div class="slider__boton-play" id="boton-play"></div>
                     <div class="slider__boton slider__boton--prev" id="boton-prev"></div>
                     <div class="slider__boton slider__boton--next" id="boton-next"></div>
                 </div>
@@ -172,6 +174,7 @@
             </div>
         </div>
     </footer>
+    <script src="dist/js/app.js"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
 </body>
-<script src="dist/js/app.js"></script>
 </html>

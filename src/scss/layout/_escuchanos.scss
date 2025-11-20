@@ -51,7 +51,8 @@
         height: 102%;
         margin: -1%;
         &--invisible{
-            display: none;
+            opacity: 0;
+            visibility: hidden;
         }
     }
 
@@ -59,21 +60,17 @@
         position: absolute;
         top: calc(50% - 2rem);
         background-color: v.$blanco;
-        opacity: .8;
         width: 6%;
-        height: 5rem;
+        height: 6rem;
         z-index: 10;
-        transition: opacity 500ms ease;
+        transition: opacity .5s ease;
+        opacity: 1;
         &:hover{
             cursor: pointer;
             opacity: 1;
         }
-        &.ocultar{
-            opacity: 0;
-            transition: opacity 500ms ease;
-            &.quitar{
-                display: none;
-            }
+        &.opacar{
+            opacity: .4;
         }
     
         &--prev{
@@ -85,29 +82,6 @@
             right: 4%;
             clip-path: polygon(0% 0%, 0% 100%, 100% 50%);
 
-        }
-    }
-
-    &__boton-play{
-        position: absolute;
-        top: calc(50% - 3.5rem);
-        left: calc(50% - 3rem);
-        width: 6rem;
-        height: 7rem;
-        background-color: v.$blanco;
-        z-index: 10;
-        clip-path: polygon(0% 0%, 0% 100%, 100% 50%);
-        opacity: .8;
-        transition: opacity 500ms ease;
-        &:hover{
-            cursor: pointer;
-        }
-        &.ocultar{
-            opacity: 0;
-            transition: opacity 500ms ease;
-            &.quitar{
-                display: none;
-            }
         }
     }
 }
