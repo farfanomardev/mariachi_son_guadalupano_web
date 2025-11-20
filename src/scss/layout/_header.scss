@@ -18,7 +18,7 @@
             url(../img/Mariachi_Portada.webp) 1x, 
             url(../img/Mariachi_Portada.jpg) 1x
             );
-    height: calc(100dvh - 10rem);
+    height: calc(100dvh - 8rem);
     background-position: left 65%  center ;
     background-size: cover;
     background-repeat: no-repeat;
@@ -47,7 +47,7 @@
 
     }
     &__mariachi{
-        margin-top: 7rem;
+        margin-top: 8rem;
         background-color:hsla(0,53%,31%,1);
         background-image:
         radial-gradient(at 63% 36%, hsla(1,53%,31%,1) 0px, transparent 50%),
@@ -82,9 +82,9 @@
         radial-gradient(at 83% 56%, hsla(50,76%,56%,1) 0px, transparent 50%),
         radial-gradient(at 12% 76%, hsla(42,58%,53%,1) 0px, transparent 50%);
         background-clip: text;
-        margin-bottom: 5rem;
+        margin-bottom: 6rem;
         color: transparent;
-        @include m.texto-fluido(6rem, 10rem);
+        @include m.texto-fluido(4.5rem, 10rem);
         filter: saturate(2.2);
 
         @include m.media-tablet{

@@ -58,21 +58,39 @@
 
     &__boton{
         position: absolute;
-        top: calc(50% - 2rem);
+        top: calc(50% - 3rem);
         background-color: v.$blanco;
-        width: 6%;
-        height: 6rem;
         z-index: 10;
-        transition: opacity .5s ease;
+        transition: opacity 1s ease;
         opacity: 1;
         &:hover{
             cursor: pointer;
             opacity: 1;
         }
-        &.opacar{
-            opacity: .4;
+        
+        &--prev,
+        &--next{
+            width: 8%;
+            height: 6rem;
+            &.opacar{
+                opacity: .65;
+                @include m.media-tablet{
+                    opacity: .3;
+                }
+            }
         }
-    
+
+        &--play{
+            width: 5rem;
+            height: 5.6rem;
+            top: calc(50% - 2.8rem);
+            left: calc(50% - 2.5rem);
+            clip-path: polygon(0% 0%, 0% 100%, 100% 50%);
+            &.opacar{
+                opacity: 0;
+            }
+        }
+
         &--prev{
             left: 4%;
             clip-path: polygon(0% 50%, 100% 100%, 100% 0%);

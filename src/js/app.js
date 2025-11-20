@@ -16,6 +16,7 @@
         window.onPlayerStateChange = function(event) {
             const btnPrev = document.querySelector('#boton-prev');
             const btnNext = document.querySelector('#boton-next');
+            const btnPlay = document.querySelector('#boton-play');
 
             if ( !btnNext || !btnPrev) return;
 
@@ -23,12 +24,14 @@
                 case YT.PlayerState.PLAYING:
                     btnNext.classList.add('opacar');
                     btnPrev.classList.add('opacar');
+                    btnPlay.classList.add('opacar');
                     break;
 
                 case YT.PlayerState.PAUSED:
                 case YT.PlayerState.ENDED:
                     btnNext.classList.remove('opacar');
                     btnPrev.classList.remove('opacar');
+                    btnPlay.classList.remove('opacar');
                     break;
             }
         }
@@ -79,4 +82,14 @@
             IndiceVideoActual = (IndiceVideoActual - 1 + listadoVideos.length) % listadoVideos.length;
             loadVideo(IndiceVideoActual);
         });
+        document.getElementById('boton-play').addEventListener('click', () =>{
+            const state = reproductor.getPlayerState();
+            if(state === YT.PlayerState.PLAYING){
+                reproductor.pauseVideo();
+                actualVideoCorriendo = false;
+            }else{
+                reproductor.playVideo();
+                actualVideoCorriendo = true;
+            }
+        })
 })();

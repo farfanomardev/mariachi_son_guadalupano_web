@@ -43,7 +43,7 @@
     border: 2px solid v.$negro;
     padding: 1rem;
     border-radius: 1.5rem;
-    width: clamp(20rem , 80% , 50rem);
+    max-width: 75dvw;
     max-height: 50rem;
     font-family: v.$fuente-texto;
     &__titulo{
@@ -55,5 +55,8 @@
         max-height: 90%;
         overflow-y: auto;
         scrollbar-width: none;
+    }
+    &__cancion{
+        margin-top: .5rem;
     }
 }
