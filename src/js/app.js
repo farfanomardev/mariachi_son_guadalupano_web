@@ -1,4 +1,6 @@
 (function (){
+
+    //MANEJO DE SLIDER DE VIDEOS
         const listadoVideos = [
             "cJNPhdcbBv4", 
             "4bWuD8-cuvk", 
@@ -92,4 +94,17 @@
                 actualVideoCorriendo = true;
             }
         })
+
+    
+    //CONTROL SLIDER REPERTORIO
+    const listadoTemas = document.querySelector('.repertorio__listado');
+    const flechas = document.querySelector('#flechas');
+
+    listadoTemas.addEventListener('scroll', ()=> {
+        if(listadoTemas.scrollLeft > 50){
+            flechas.classList.add('ocultar');
+        }else{
+            flechas.classList.remove('ocultar');
+        }
+    })
 })();
